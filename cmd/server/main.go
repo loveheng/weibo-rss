@@ -18,6 +18,7 @@ import (
 	"github.com/loveheng/weibo-rss/internal/config"
 	"github.com/loveheng/weibo-rss/internal/source"
 	"github.com/loveheng/weibo-rss/internal/source/eastmoney"
+	"github.com/loveheng/weibo-rss/internal/source/isw"
 	"github.com/loveheng/weibo-rss/internal/source/instagram"
 	"github.com/loveheng/weibo-rss/internal/source/weibo"
 	"github.com/loveheng/weibo-rss/internal/web"
@@ -34,6 +35,7 @@ func main() {
 	weiboSvc := weibo.NewService(cfg, memCache, log)
 	instagramSvc := instagram.NewService(cfg, memCache, log)
 	eastmoneySvc := eastmoney.NewService(cfg, memCache, log)
+	iswSvc := isw.NewService(cfg, memCache, log)
 
 	// 生命周期：Cookie 轮换与统计随 ctx 退出
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
@@ -44,7 +46,7 @@ func main() {
 	handler := web.NewHandler(web.Deps{
 		Cache:    memCache,
 		Collapse: &singleflight.Group{},
-		Sources:  []source.Feed{weiboSvc, instagramSvc, eastmoneySvc, eastmoneySvc.ReplyFeed()},
+		Sources:  []source.Feed{weiboSvc, instagramSvc, eastmoneySvc, eastmoneySvc.ReplyFeed(), iswSvc},
 		Log:      log,
 	})
 

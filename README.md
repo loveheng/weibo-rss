@@ -38,6 +38,8 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o weibo-rss ./cmd/server
 - `INSTAGRAM_PROXY`：Instagram 上游代理
 - `EASTMONEY_COOKIE`：东方财富 Cookie，可选兜底（公开接口默认无需 Cookie）
 - `EASTMONEY_PROXY`：东方财富上游代理
+- `ISW_COOKIE`：ISW Cookie，可选兜底（站点有 Cloudflare，被封锁时需配合代理）
+- `ISW_PROXY`：ISW 上游代理
 - `IMAGE_CACHE`：图片反代前缀，默认百度图片反代
 
 ## Docker 部署
@@ -60,6 +62,7 @@ docker compose up -d
 | `GET /rss/instagram/:username` | Instagram 用户 RSS |
 | `GET /rss/eastmoney/post/:uid` | 东方财富股吧博主发帖 RSS |
 | `GET /rss/eastmoney/reply/:uid` | 东方财富股吧博主回复 RSS |
+| `GET /rss/isw/:team` | 战争研究所（ISW）Map Room RSS（如 `russia-ukraine`） |
 | `GET /api/domain2uid?domain=xxx` | 微博自定义域名转 uid |
 | `GET /admin/cache-stats` | 缓存统计 |
 
@@ -77,6 +80,7 @@ docker compose up -d
 │   │   ├── weibo/       # 微博源
 │   │   ├── instagram/   # Instagram 源
 │   │   └── eastmoney/   # 东方财富股吧源（发帖 + 回复）
+│   │   └── isw/         # 战争研究所（ISW）Map Room 源
 │   ├── upstream/        # 抓取基础设施：客户端(代理/UA/Cookie)、限流熔断、防风控重试
 │   └── web/             # HTTP 路由与中间件（与具体源解耦）
 └── docker/Dockerfile    # 多阶段构建，scratch 极简镜像

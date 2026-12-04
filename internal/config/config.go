@@ -32,6 +32,8 @@ type Config struct {
 	InstagramProxy  string // INSTAGRAM_PROXY
 	EastmoneyCookie string // EASTMONEY_COOKIE，可选兜底
 	EastmoneyProxy  string // EASTMONEY_PROXY，上游代理 URL
+	ISWCookie       string // ISW_COOKIE，可选兜底（Cloudflare 场景）
+	ISWProxy        string // ISW_PROXY，上游代理 URL
 }
 
 // Load 从环境变量读取配置。
@@ -57,6 +59,12 @@ func Load() Config {
 	}
 	if v := os.Getenv("EASTMONEY_PROXY"); v != "" {
 		cfg.EastmoneyProxy = v
+	}
+	if v := os.Getenv("ISW_COOKIE"); v != "" {
+		cfg.ISWCookie = v
+	}
+	if v := os.Getenv("ISW_PROXY"); v != "" {
+		cfg.ISWProxy = v
 	}
 	return cfg
 }

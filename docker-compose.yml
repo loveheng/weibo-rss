@@ -17,3 +17,7 @@ services:
       # EASTMONEY_COOKIE: ""
       # 可选：东方财富上游代理
       # EASTMONEY_PROXY: "http://user:pass@host:port"
+      # 可选：ISW Cookie 兜底（站点有 Cloudflare，被封锁时需配合代理）
+      # ISW_COOKIE: ""
+      # 可选：ISW 上游代理
+      # ISW_PROXY: "http://user:pass@host:port"

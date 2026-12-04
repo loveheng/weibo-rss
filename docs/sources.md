@@ -12,8 +12,22 @@
 | Instagram 用户 | `GET /rss/instagram/:username` | 用户名（字母/数字/`.`/`_`，1-30 位） | 1 小时 | 1 小时 |
 | 东方财富股吧 · 发帖 | `GET /rss/eastmoney/post/:uid` | 8-20 位数字 uid | 15 分钟 | 15 分钟 |
 | 东方财富股吧 · 回复 | `GET /rss/eastmoney/reply/:uid` | 8-20 位数字 uid | 15 分钟 | 15 分钟 |
+| ISW Map Room | `GET /rss/isw/:team` | 团队标识（小写字母/数字/连字符，2-41 位，如 `russia-ukraine`） | 15 分钟 | 15 分钟 |
 
 > XML 缓存开启请求合并（Collapse）：多个阅读器同时请求同一订阅时，只有一次真实上游拉取。
+
+## ISW Map Room 源（isw）
+
+战争研究所（understandingwar.org）Map Room 列表页订阅。站点为 WordPress，无官方 RSS，
+解析列表页 HTML 提取条目（`/map/<slug>/` 链接 + 标题 + 发布日期）。
+
+- 路由模板：`/rss/isw/{team}`，team 即列表页 `_teams` 参数（如 `russia-ukraine`）
+- 标识格式：小写字母/数字/连字符，2-41 位
+- 输出内容：条目标题为地图/研究条目标题，链接指向详情页，日期为页面标注的发布日期
+
+> 注意：站点启用 Cloudflare 且按 IP 信誉封锁（数据中心 IP 直连会得到 403 block 页）。
+> 默认走标准 upstream.Fetcher；被封锁的部署环境需配置 `ISW_PROXY` 出站代理，
+> 可选 `ISW_COOKIE` 兜底。
 
 ## 微博源（weibo）
 
