@@ -65,7 +65,7 @@ docker build -f docker/Dockerfile -t weibo-rss .                              # 
 
 ## 环境变量速查（运行期注入，详释见 README）
 
-`PORT` / `WEIBO_COOKIE` / `WEIBO_PROXY` / `INSTAGRAM_COOKIE` / `INSTAGRAM_PROXY` / `EASTMONEY_COOKIE` / `EASTMONEY_PROXY` / `ISW_COOKIE` / `ISW_PROXY` / `IMAGE_CACHE`
+`PORT` / `WEIBO_COOKIE` / `WEIBO_PROXY` / `INSTAGRAM_COOKIE` / `INSTAGRAM_PROXY` / `EASTMONEY_COOKIE` / `EASTMONEY_PROXY` / `ISW_COOKIE` / `ISW_PROXY` / `BROWSERLESS_TOKEN` / `BROWSERLESS_URL` / `IMAGE_CACHE`
 
 ## 规范数据维护触发器（发现即维护，不当旁观者）
 

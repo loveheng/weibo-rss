@@ -17,3 +17,4 @@ format: v2
 - [2026-12-04] 缓存与限流：isw-map- / isw-map-xml- key 前缀 + FeedPolicy Collapse，独立 Throttler "isw" (域: 战争研究所)（人工打勾回收）
 - [2026-12-04] 接线联动：config（ISW_COOKIE/ISW_PROXY）/main/docker-compose/README/docs/sources.md (域: 战争研究所)（人工打勾回收）
 - [2026-12-04] 测试 isw_test.go（真实条目结构合成 HTML 样本，覆盖链接/实体/去重/日期解析/Validate）(域: 战争研究所)（人工打勾回收）
+- [2026-12-04] ISW 端到端验证：新增 ISW_BROWSERLESS_TOKEN 走 Browserless 云端过盾，/rss/isw/russia-ukraine 返回 200 RSS（首拉 23.5s，缓存命中 2ms）(域: 战争研究所)

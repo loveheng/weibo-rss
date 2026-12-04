@@ -21,3 +21,5 @@ services:
       # ISW_COOKIE: ""
       # 可选：ISW 上游代理
       # ISW_PROXY: "http://user:pass@host:port"
+      # 可选：Browserless 过盾 token（配置后 ISW 经云端无头浏览器取数，免配 ISW_PROXY/ISW_COOKIE）
+      # BROWSERLESS_TOKEN: ""

@@ -36,20 +36,31 @@ var (
 )
 
 // fetchMapRoom 拉取 Map Room 列表页并解析条目；team 无条目时包装 source.ErrNotFound。
+// 配置了 BROWSERLESS_TOKEN 时经云端无头浏览器过 Cloudflare，否则直连/走代理。
 func (s *Service) fetchMapRoom(ctx context.Context, team string) ([]mapItem, error) {
 	u := fmt.Sprintf("https://understandingwar.org/analysis/map-room/?_teams=%s", team)
-	resp, err := s.fetcher.Do(ctx, s.runner, "GET", u, map[string]string{
-		"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-	})
-	if err != nil {
-		return nil, err
+	var body string
+	if s.bl != nil {
+		c, err := s.bl.Fetch(ctx, u)
+		if err != nil {
+			return nil, err
+		}
+		body = c
+	} else {
+		resp, err := s.fetcher.Do(ctx, s.runner, "GET", u, map[string]string{
+			"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+		})
+		if err != nil {
+			return nil, err
+		}
+		defer resp.Body.Close()
+		raw, err := io.ReadAll(resp.Body)
+		if err != nil {
+			return nil, fmt.Errorf("isw: 读取响应失败: %w", err)
+		}
+		body = string(raw)
 	}
-	defer resp.Body.Close()
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("isw: 读取响应失败: %w", err)
-	}
-	items := parseMapItems(string(body))
+	items := parseMapItems(body)
 	if len(items) == 0 {
 		return nil, fmt.Errorf("%w: team %s（页面为空或被反爬拦截）", source.ErrNotFound, team)
 	}

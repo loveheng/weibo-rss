@@ -10,7 +10,7 @@ last-merge: none
 
 ## 断点
 
-- [断点] 下一步：ISW 源残余验收——配 ISW_PROXY 后端到端验证合法 team 返回完整 RSS
+- [断点] 下一步：无——ISW 源经 Browserless 过盾端到端已打通（HTTP 200 + 缓存命中），epic 可归档退役
 
 ## 项目概况
 

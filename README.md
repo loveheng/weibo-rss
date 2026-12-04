@@ -40,6 +40,8 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o weibo-rss ./cmd/server
 - `EASTMONEY_PROXY`：东方财富上游代理
 - `ISW_COOKIE`：ISW Cookie，可选兜底（站点有 Cloudflare，被封锁时需配合代理）
 - `ISW_PROXY`：ISW 上游代理
+- `BROWSERLESS_TOKEN`：Browserless token（配置后 ISW 经云端无头浏览器过 Cloudflare 取数，本机零内存开销，无需再配 ISW_PROXY/ISW_COOKIE；其他订阅源可复用同一通用接口）
+- `BROWSERLESS_URL`：Browserless unblock 端点，默认 `https://production-sfo.browserless.io/unblock`
 - `IMAGE_CACHE`：图片反代前缀，默认百度图片反代
 
 ## Docker 部署

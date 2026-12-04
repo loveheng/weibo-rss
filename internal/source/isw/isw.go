@@ -26,6 +26,7 @@ type Service struct {
 	log     *slog.Logger
 	runner  *upstream.Throttler
 	fetcher *upstream.Fetcher
+	bl      *upstream.UnblockClient // 配置了 BROWSERLESS_TOKEN 时非空，走云端过盾取数
 }
 
 // NewService 创建 ISW 数据源服务；配置了 ISW_PROXY 时走出站代理。
@@ -38,11 +39,15 @@ func NewService(cfg config.Config, c *cache.Cache, log *slog.Logger) *Service {
 		UserAgent: desktopUA,
 		Cookie:    func() string { return cfg.ISWCookie },
 	}, log)
-	return &Service{
+	s := &Service{
 		cfg:     cfg,
 		cache:   c,
 		log:     log,
 		runner:  upstream.New("isw", log, upstream.DefaultCooldown),
 		fetcher: upstream.NewFetcher(client, &upstream.Hooks{}),
 	}
+	if cfg.BLToken != "" {
+		s.bl = upstream.NewUnblockClient(cfg.BLURL, cfg.BLToken)
+	}
+	return s
 }

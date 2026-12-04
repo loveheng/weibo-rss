@@ -32,8 +32,10 @@ type Config struct {
 	InstagramProxy  string // INSTAGRAM_PROXY
 	EastmoneyCookie string // EASTMONEY_COOKIE，可选兜底
 	EastmoneyProxy  string // EASTMONEY_PROXY，上游代理 URL
-	ISWCookie       string // ISW_COOKIE，可选兜底（Cloudflare 场景）
-	ISWProxy        string // ISW_PROXY，上游代理 URL
+	ISWCookie        string // ISW_COOKIE，可选兜底（Cloudflare 场景）
+	ISWProxy         string // ISW_PROXY，上游代理 URL
+	BLToken          string // BROWSERLESS_TOKEN，Browserless 过盾 token（配置后对应源走云端无头浏览器过盾）
+	BLURL            string // BROWSERLESS_URL，Browserless unblock 端点，默认官方 SFO
 }
 
 // Load 从环境变量读取配置。
@@ -66,6 +68,10 @@ func Load() Config {
 	if v := os.Getenv("ISW_PROXY"); v != "" {
 		cfg.ISWProxy = v
 	}
+	if v := os.Getenv("BROWSERLESS_TOKEN"); v != "" {
+		cfg.BLToken = v
+	}
+	cfg.BLURL = envOr("BROWSERLESS_URL", "https://production-sfo.browserless.io/unblock")
 	return cfg
 }
 
