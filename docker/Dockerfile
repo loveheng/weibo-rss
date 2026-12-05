@@ -6,6 +6,10 @@
 # 编译阶段
 FROM golang:1.22-alpine AS builder
 WORKDIR /app
+# 网络受限环境可用 --build-arg GOPROXY=https://goproxy.cn,direct
+ARG GOPROXY=https://proxy.golang.org,direct
+ARG GOSUMDB=sum.golang.org
+ENV GOPROXY=${GOPROXY} GOSUMDB=${GOSUMDB}
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
