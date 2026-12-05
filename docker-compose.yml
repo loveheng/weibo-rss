@@ -21,5 +21,9 @@ services:
       # ISW_COOKIE: ""
       # 可选：ISW 上游代理
       # ISW_PROXY: "http://user:pass@host:port"
+      # 可选：ISW 的 Cloudflare Worker 反代源（本机 IP 被 Cloudflare 封锁时使用）
+      # ISW_BASE_URL: "https://isw-proxy.<子域>.workers.dev"
       # 可选：Browserless 过盾 token（配置后 ISW 经云端无头浏览器取数，免配 ISW_PROXY/ISW_COOKIE）
       # BROWSERLESS_TOKEN: ""
+      # 可选：ISW 缓存分钟数（走 Browserless 时建议 60，控制云端请求量）
+      # ISW_TTL: "60"

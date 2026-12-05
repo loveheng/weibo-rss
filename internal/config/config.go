@@ -4,6 +4,7 @@ package config
 import (
 	"net/url"
 	"os"
+	"strconv"
 	"time"
 )
 
@@ -34,6 +35,8 @@ type Config struct {
 	EastmoneyProxy  string // EASTMONEY_PROXY，上游代理 URL
 	ISWCookie        string // ISW_COOKIE，可选兜底（Cloudflare 场景）
 	ISWProxy         string // ISW_PROXY，上游代理 URL
+	ISWBaseURL       string // ISW_BASE_URL，通用 Worker 中转源（upstream.ResolveRelay 路径约定，脚本 worker-relay.js）
+	ISWTTL           time.Duration // ISW_TTL，ISW 源缓存分钟数（配 Browserless 时调大以控云端请求量）
 	BLToken          string // BROWSERLESS_TOKEN，Browserless 过盾 token（配置后对应源走云端无头浏览器过盾）
 	BLURL            string // BROWSERLESS_URL，Browserless unblock 端点，默认官方 SFO
 }
@@ -68,10 +71,17 @@ func Load() Config {
 	if v := os.Getenv("ISW_PROXY"); v != "" {
 		cfg.ISWProxy = v
 	}
+	if v := os.Getenv("ISW_BASE_URL"); v != "" {
+		cfg.ISWBaseURL = v
+	}
 	if v := os.Getenv("BROWSERLESS_TOKEN"); v != "" {
 		cfg.BLToken = v
 	}
 	cfg.BLURL = envOr("BROWSERLESS_URL", "https://production-sfo.browserless.io/unblock")
+	cfg.ISWTTL = RSSXMLTTL
+	if m, err := strconv.Atoi(envOr("ISW_TTL", "1440")); err == nil && m > 0 {
+		cfg.ISWTTL = time.Duration(m) * time.Minute
+	}
 	return cfg
 }
 

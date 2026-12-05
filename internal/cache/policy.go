@@ -11,10 +11,11 @@ import (
 	"golang.org/x/sync/singleflight"
 )
 
-// DefaultInfoTTL / DefaultListTTL 为源策略未指定时的兜底 TTL。
+// DefaultInfoTTL / DefaultListTTL / DefaultXMLTTL 为源策略未指定时的兜底 TTL。
 const (
 	DefaultInfoTTL = 15 * time.Minute
 	DefaultListTTL = 15 * time.Minute
+	DefaultXMLTTL  = 15 * time.Minute
 )
 
 // SourcePolicy 为数据源级缓存策略（接口结果缓存）。
@@ -61,8 +62,9 @@ type feedResult struct {
 }
 
 // CachedFeed 为 RSS 路由通用的「请求合并 + XML 缓存」封装，等价于 TS 版 cachedFeed：
-// collapse 未命中且 memo 未命中时才真正执行 fetchFeed；
-// 返回值 miss 仅在真正生产数据时为 true（与原版 cacheMiss 语义一致）。
+// memo 命中直接返回；未命中时经 collapse 合并并发请求，真正执行 fetchFeed 后
+// 写入 XML 缓存（错误不缓存）。返回值 miss 仅在真正生产数据时为 true
+//（与原版 cacheMiss 语义一致）。
 func CachedFeed(
 	ctx context.Context,
 	c *Cache,
@@ -71,6 +73,20 @@ func CachedFeed(
 	ident string,
 	fetchFeed func(ctx context.Context) (string, error),
 ) (xml string, miss bool, err error) {
+	key := p.XMLKeyPrefix + ident
+
+	// memo 命中直接返回
+	if v, ok := c.Get(key); ok {
+		if s, ok := v.(string); ok {
+			return s, false, nil
+		}
+	}
+
+	ttl := p.XMLTTL
+	if ttl <= 0 {
+		ttl = DefaultXMLTTL
+	}
+
 	run := func() (feedResult, error) {
 		xml, err := fetchFeed(ctx)
 		if err != nil {
@@ -80,13 +96,13 @@ func CachedFeed(
 		return feedResult{xml: xml, miss: xml != ""}, nil
 	}
 
-	if !p.Collapse {
+	// collapse 合并同 key 并发请求，成功后写入 XML 缓存
+	v, err, _ := g.Do(key, func() (any, error) {
 		res, err := run()
-		return res.xml, res.miss, err
-	}
-
-	v, err, _ := g.Do(p.XMLKeyPrefix+ident, func() (any, error) {
-		return run()
+		if err == nil {
+			c.Set(key, res.xml, ttl)
+		}
+		return res, err
 	})
 	if err != nil {
 		return "", false, err
