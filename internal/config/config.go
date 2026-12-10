@@ -25,20 +25,22 @@ const RSSFeedTTL = 15
 
 // Config 为服务运行配置，全部支持环境变量覆盖。
 type Config struct {
-	Port            string // PORT，默认 3000
-	ImageCache      string // 图片反代前缀
-	WeiboCookie     string // WEIBO_COOKIE，个人账号 Cookie 兜底
-	WeiboProxy      string // WEIBO_PROXY，上游代理 URL
-	InstagramCookie string // INSTAGRAM_COOKIE
-	InstagramProxy  string // INSTAGRAM_PROXY
-	EastmoneyCookie string // EASTMONEY_COOKIE，可选兜底
-	EastmoneyProxy  string // EASTMONEY_PROXY，上游代理 URL
-	ISWCookie        string // ISW_COOKIE，可选兜底（Cloudflare 场景）
-	ISWProxy         string // ISW_PROXY，上游代理 URL
-	ISWBaseURL       string // ISW_BASE_URL，通用 Worker 中转源（upstream.ResolveRelay 路径约定，脚本 worker-relay.js）
-	ISWTTL           time.Duration // ISW_TTL，ISW 源缓存分钟数（配 Browserless 时调大以控云端请求量）
-	BLToken          string // BROWSERLESS_TOKEN，Browserless 过盾 token（配置后对应源走云端无头浏览器过盾）
-	BLURL            string // BROWSERLESS_URL，Browserless unblock 端点，默认官方 SFO
+	Port            string        // PORT，默认 3000
+	ImageCache      string        // 图片反代前缀
+	WeiboCookie     string        // WEIBO_COOKIE，个人账号 Cookie 兜底
+	WeiboProxy      string        // WEIBO_PROXY，上游代理 URL
+	InstagramCookie string        // INSTAGRAM_COOKIE
+	InstagramProxy  string        // INSTAGRAM_PROXY
+	EastmoneyCookie string        // EASTMONEY_COOKIE，可选兜底
+	EastmoneyProxy  string        // EASTMONEY_PROXY，上游代理 URL
+	HenanProxy      string        // HENAN_PROXY，上游代理 URL
+	ZhengzhouProxy  string        // ZHENGZHOU_PROXY，上游代理 URL
+	ISWCookie       string        // ISW_COOKIE，可选兜底（Cloudflare 场景）
+	ISWProxy        string        // ISW_PROXY，上游代理 URL
+	ISWBaseURL      string        // ISW_BASE_URL，通用 Worker 中转源（upstream.ResolveRelay 路径约定，脚本 worker-relay.js）
+	ISWTTL          time.Duration // ISW_TTL，ISW 源缓存分钟数（配 Browserless 时调大以控云端请求量）
+	BLToken         string        // BROWSERLESS_TOKEN，Browserless 过盾 token（配置后对应源走云端无头浏览器过盾）
+	BLURL           string        // BROWSERLESS_URL，Browserless unblock 端点，默认官方 SFO
 }
 
 // Load 从环境变量读取配置。
@@ -64,6 +66,12 @@ func Load() Config {
 	}
 	if v := os.Getenv("EASTMONEY_PROXY"); v != "" {
 		cfg.EastmoneyProxy = v
+	}
+	if v := os.Getenv("HENAN_PROXY"); v != "" {
+		cfg.HenanProxy = v
+	}
+	if v := os.Getenv("ZHENGZHOU_PROXY"); v != "" {
+		cfg.ZhengzhouProxy = v
 	}
 	if v := os.Getenv("ISW_COOKIE"); v != "" {
 		cfg.ISWCookie = v

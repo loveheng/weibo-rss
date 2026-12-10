@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # weibo-rss · 功能落点索引（数据）
@@ -18,6 +18,9 @@ updated: 2026-12-04
 | Instagram 源 | internal/source/instagram/ | |
 | 东方财富源 | internal/source/eastmoney/ | |
 | ISW 源 | internal/source/isw/ | 站点有 Cloudflare；有单测 |
+| 静态列表页源骨架 | internal/source/htmllist/ | 政府门户类静态列表页通用骨架（Spec 配置 + 站点特有解析）；新同类源复用，勿再复制样板 |
+| 河南省政府门户源（豫政问答） | internal/source/henan/ | 固定单页 `/rss/henan/hdjl`，基于 htmllist 骨架；有单测 |
+| 郑州市住房保障局源（通知公告） | internal/source/zhengzhou/ | 固定单页 `/rss/zhengzhou/notice`，基于 htmllist 骨架；有单测 |
 | 上游客户端/限流/防风控 | internal/upstream/ | client.go + fetcher.go + throttler.go + anticrawl.go；有单测 |
 | RSS 组装 | internal/feed/feed.go | gorilla/feeds |
 | 缓存（TTL-LRU + 策略） | internal/cache/ | 有单测 |

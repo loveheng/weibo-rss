@@ -23,3 +23,9 @@ last-merge: none
 - 创建 project-local 索引
 - 创建项目开发规范 skill
 - 创建 toolbox 项目池
+- [2026-12-10] [变更]: 新增河南省政府门户豫政问答 RSS 源（internal/source/henan，路由 /rss/henan/hdjl，解析列表页静态 HTML，可选 HENAN_PROXY）
+- [2026-12-10] [验证]: go vet ./... 0 issue；go test ./... 全绿（含新增 henan 解析单测）；gofmt 触碰文件已格式化；本地起服务 curl /rss/henan/hdjl 实测输出正常
+- [2026-12-10] [变更]: 新增郑州市住房保障局通知公告 RSS 源（internal/source/zhengzhou，路由 /rss/zhengzhou/notice，解析列表页静态 HTML，可选 ZHENGZHOU_PROXY）；修复绝对链接被重复补前缀的解析 bug
+- [2026-12-10] [验证]: go vet ./... 0 issue；go test ./... 全绿（含新增 zhengzhou 解析单测）；gofmt 触碰文件已格式化；重启服务 curl /rss/zhengzhou/notice 实测输出正常
+- [2026-12-10] [变更]: S2 结构性抽取：新增 internal/source/htmllist 通用静态列表页骨架（Spec+Parse），henan/zhengzhou 退化为 spec+解析（删各自 feed.go），路由与缓存 key 不变；判定落 decisions.md ADR
+- [2026-12-10] [验证]: go vet ./... 0 issue；go test ./... 全绿（henan/zhengzhou 单测保留）；gofmt 触碰文件通过；重启服务实测 /rss/henan/hdjl 24 条、/rss/zhengzhou/notice 7 条，均 200

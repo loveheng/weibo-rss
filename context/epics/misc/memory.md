@@ -10,7 +10,7 @@ last-merge: none
 
 ## 断点
 
-- [断点] 下一步：dev-init 存量重接入收尾，ctx-audit 复跑验收
+- [断点] 下一步：等待新子任务
 
 ## 项目概况
 - 项目：weibo-rss
